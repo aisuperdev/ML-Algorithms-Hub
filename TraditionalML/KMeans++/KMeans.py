@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class KMeans(object):
     """
     KMeans
@@ -45,11 +46,12 @@ class KMeans(object):
         2. fit(self, X)
             Fit the Kmeans model according to the given training data.
     """
-    def __init__(self, k, init = 'k-means++'):
+
+    def __init__(self, k, init='k-means++'):
         self.k = k
         self.init = init
 
-    def distance(self, x1, x2, metric = 'Euclid'):
+    def distance(self, x1, x2, metric='Euclid'):
         if metric == 'Euclid':
             return np.linalg.norm(x1 - x2)
 
@@ -92,7 +94,7 @@ class KMeans(object):
                 # 计算概率
                 p = distance_storage / distance_storage.sum()
                 # 轮盘赌, replace = False为非放回采样(其实这个参数无所谓)
-                new_center_index = np.random.choice(list(range(numPoint)), replace = False, p = p)
+                new_center_index = np.random.choice(list(range(numPoint)), replace=False, p=p)
                 # 将new_center_index加入至center_index中
                 center_index.append(new_center_index)
                 # 通过new_center_index索引new_center
@@ -110,7 +112,7 @@ class KMeans(object):
         # target 用于存储聚类的类别
         target = np.ones(numPoint)
         # pre_center用于存储上一轮的中心点
-        pre_center = np.ones(center.shape, dtype = int)
+        pre_center = np.ones(center.shape, dtype=int)
         # 当一轮的中心点不变时,跳出循环
         while not np.all(center == pre_center):
             # 储存当前的中心点
@@ -123,23 +125,25 @@ class KMeans(object):
                 target[i] = np.argmin(single_sample_distance)
             # 计算新的中心点
             for i in range(self.k):
-                center[i] = X[target == i].mean(axis = 0)
+                center[i] = X[target == i].mean(axis=0)
         return target
+
 
 # %%
 if __name__ == "__main__":
     from sklearn.datasets import make_blobs
     import matplotlib.pyplot as plt
-    X, y= make_blobs(n_samples = 1000,
-                    n_features = 2,
-                    centers = 4,
-                    random_state = 42)
-    plt.scatter(X[:, 0], X[:, 1], c = y, s = 10, alpha = .6)
+
+    X, y = make_blobs(n_samples=1000,
+                      n_features=2,
+                      centers=4,
+                      random_state=42)
+    plt.scatter(X[:, 0], X[:, 1], c=y, s=10, alpha=.6)
     # build the model
-    model = KMeans(k = 4)
+    model = KMeans(k=4)
     target = model.fit(X)
 
     plt.figure()
-    plt.scatter(X[:, 0], X[:, 1], c = target, s = 10, alpha = .6)
+    plt.scatter(X[:, 0], X[:, 1], c=target, s=10, alpha=.6)
 
 # %%
