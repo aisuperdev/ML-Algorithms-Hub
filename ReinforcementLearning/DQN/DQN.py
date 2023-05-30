@@ -141,8 +141,6 @@ if __name__ == "__main__":
             action = agent.take_action(state)
             next_state, reward, terminated, truncated, _ = env.step(action)
             # add transition to queue.
-            replay_buffer.add(state, action, reward, next_state, terminated, truncated)
-            # record the return of episode
             if terminated or truncated:
                 break
             state = next_state
